@@ -36,7 +36,7 @@ end)
 Bridge.RegisterCallback('22rental:getRentedVehicle', function(source, cb)
     local identifier = Bridge.GetIdentifier(source)
     if not identifier then cb(nil) return end
-    MySQL.Async.fetchAll('SELECT * FROM rented_vehicles WHERE identifier = @id', {
+    MySQL.Async.fetchAll('SELECT * FROM rented_vehicles WHERE owner = @id', {
         ['@id'] = identifier
     }, function(result)
         cb(result and result[1] or nil)
@@ -59,7 +59,7 @@ AddEventHandler('22rental:refundMoney', function()
     local steamHex   = GetSteamHex(src)
     local coords     = GetEntityCoords(GetPlayerPed(src))
 
-    MySQL.Async.fetchAll('SELECT model, plate FROM rented_vehicles WHERE identifier = @id', {
+    MySQL.Async.fetchAll('SELECT model, plate FROM rented_vehicles WHERE owner = @id', {
         ['@id'] = identifier
     }, function(result)
         if not result or not result[1] then return end
@@ -72,9 +72,9 @@ AddEventHandler('22rental:refundMoney', function()
             Bridge.NotifyPlayer(src, string.format(Config.Notifications.refundReceived, refund), 'success')
         end
 
-        MySQL.Async.execute('DELETE FROM rented_vehicles WHERE identifier = @id', { ['@id'] = identifier })
+        MySQL.Async.execute('DELETE FROM rented_vehicles WHERE owner = @id', { ['@id'] = identifier })
         MySQL.Async.execute(
-            'INSERT INTO rental_history (identifier, model, plate, action, price) VALUES (@id, @model, @plate, @action, @price)',
+            'INSERT INTO rental_history (owner, model, plate, action, price) VALUES (@id, @model, @plate, @action, @price)',
             { ['@id'] = identifier, ['@model'] = model, ['@plate'] = plate, ['@action'] = 'returned', ['@price'] = refund }
         )
         playerRentalData[src] = nil
@@ -93,7 +93,7 @@ RegisterNetEvent('22rental:deleteRentedVehicle')
 AddEventHandler('22rental:deleteRentedVehicle', function()
     local src        = source
     local identifier = Bridge.GetIdentifier(src)
-    MySQL.Async.execute('DELETE FROM rented_vehicles WHERE identifier = @id', { ['@id'] = identifier })
+    MySQL.Async.execute('DELETE FROM rented_vehicles WHERE owner = @id', { ['@id'] = identifier })
     playerRentalData[src] = nil
 end)
 
@@ -107,11 +107,11 @@ AddEventHandler('22rental:saveRentedVehicle', function(vehicleData)
     local price      = GetVehiclePrice(vehicleData.model)
 
     MySQL.Async.execute(
-        'INSERT INTO rented_vehicles (identifier, model, plate) VALUES (@id, @model, @plate)',
+        'INSERT INTO rented_vehicles (owner, model, plate) VALUES (@id, @model, @plate)',
         { ['@id'] = identifier, ['@model'] = vehicleData.model, ['@plate'] = vehicleData.plate }
     )
     MySQL.Async.execute(
-        'INSERT INTO rental_history (identifier, model, plate, action, price) VALUES (@id, @model, @plate, @action, @price)',
+        'INSERT INTO rental_history (owner, model, plate, action, price) VALUES (@id, @model, @plate, @action, @price)',
         { ['@id'] = identifier, ['@model'] = vehicleData.model, ['@plate'] = vehicleData.plate, ['@action'] = 'rented', ['@price'] = price }
     )
 
@@ -132,7 +132,7 @@ AddEventHandler('22rental:deleteVehicle', function(price)
     local steamHex   = GetSteamHex(src)
     local coords     = GetEntityCoords(GetPlayerPed(src))
 
-    MySQL.Async.fetchAll('SELECT model, plate FROM rented_vehicles WHERE identifier = @id', {
+    MySQL.Async.fetchAll('SELECT model, plate FROM rented_vehicles WHERE owner = @id', {
         ['@id'] = identifier
     }, function(result)
         if not result or not result[1] then return end
@@ -145,9 +145,9 @@ AddEventHandler('22rental:deleteVehicle', function(price)
 
         Bridge.AddGovernmentMoney(price)
 
-        MySQL.Async.execute('DELETE FROM rented_vehicles WHERE identifier = @id', { ['@id'] = identifier })
+        MySQL.Async.execute('DELETE FROM rented_vehicles WHERE owner = @id', { ['@id'] = identifier })
         MySQL.Async.execute(
-            'INSERT INTO rental_history (identifier, model, plate, action, price) VALUES (@id, @model, @plate, @action, @price)',
+            'INSERT INTO rental_history (owner, model, plate, action, price) VALUES (@id, @model, @plate, @action, @price)',
             { ['@id'] = identifier, ['@model'] = result[1].model, ['@plate'] = result[1].plate, ['@action'] = 'deleted', ['@price'] = price }
         )
         playerRentalData[src] = nil

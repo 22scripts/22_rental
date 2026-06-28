@@ -7,13 +7,13 @@ Config.ESXMode   = 'new'
 
 
 Config.RentalPed = {
-    coords = vector4(-631.61, 6972.39, 24.52, 273.73),
+    coords = vector4(435.675385, -647.459900, 28.739193, 82.123176574707),
     model  = 'a_m_m_farmer_01',
     blip   = { sprite = 225, display = 4, scale = 0.6, colour = 25, name = 'Location de Véhicules' }
 }
 
 Config.DeletePed = {
-    coords = vector4(-3293.96, 6195.72, 13.78, 100.96),
+    coords = vector4(321.091919, -680.112610, 29.300970, 250.17318725586),
     model  = 's_m_m_dockwork_01'
 }
 
@@ -24,7 +24,7 @@ Config.ReturnPed2 = {
 
 Config.ReturnPoints = {
     {
-        coords = vector3(-3300.05, 6199.22, 13.65),
+        coords = vector3(324.244781, -678.620178, 29.310396),
         blip   = { sprite = 225, display = 4, scale = 0.6, colour = 1, name = 'Location - Retour Véhicule' }
     },
     {
@@ -42,14 +42,11 @@ Config.DeletePrice       = 100
 Config.GovernmentAccount = 'society_gouv'  -- ESX : compte esx_addonaccount
 
 Config.SpawnLocations = {
-    { x = -639.03, y = 6990.40, z = 24.32, h = 181.04 },
-    { x = -634.98, y = 6990.60, z = 24.32, h = 180.26 },
-    { x = -630.16, y = 6990.60, z = 24.32, h = 177.90 },
-    { x = -621.43, y = 6991.51, z = 24.32, h = 175.81 },
-    { x = -625.68, y = 6991.90, z = 24.32, h = 173.37 },
-    { x = -627.57, y = 6977.78, z = 24.32, h = 267.34 },
-    { x = -628.46, y = 6969.02, z = 24.32, h = 267.34 },
-    { x = -639.27, y = 6987.02, z = 24.32, h = 257.32 },
+    { x = 415.864319, y = -643.994751, z = 28.500196, h = 77.459892272949 },
+    { x = 416.139099, y = -646.642334, z = 28.500237, h = 84.452331542969 },
+    { x = 416.307587, y = -649.450317, z = 28.500280, h = 83.953559875488 },
+    { x = 416.145172, y = -652.083008, z = 28.500332, h = 85.464340209961 },
+    { x = 416.173553, y = -654.783325, z = 28.500370, h = 88.581626892090 },
 }
 Config.SpawnRadius = 5.0
 
